@@ -4,7 +4,7 @@ A simple GNOME Shell extension that adds a configurable keyboard shortcut (defau
 
 ## Screenshots
 
-<!-- Add screenshots here if available, e.g., before and after centering. For example: -->
+<!-- Add screenshots here if available, example: -->
 <!-- ![Before Centering](screenshots/before.png) -->
 <!-- ![After Centering](screenshots/after.png) -->
 
@@ -31,6 +31,49 @@ A simple GNOME Shell extension that adds a configurable keyboard shortcut (defau
 Once installed, the extension is enabled by default. You may need to restart GNOME Shell (on X11: `Alt+F2`, type `r`, Enter; on Wayland: log out and back in).
 
 ### From Source (For Developers or Manual Installation)
+
+#### Dependencies
+
+- `make`
+- GNOME Shell (versions 45-49).
+- Standard GObject Introspection (GI) libraries: `Meta`, `Shell`, `GLib`, `Gio` (included in GNOME by default).
+- `glib-compile-schemas` tool (part of `libglib2.0-bin` on most distributions; install via `sudo apt install libglib2.0-bin` on Ubuntu/Debian, or equivalent).
+
+No additional Python, Node.js, or external packages are required.
+
+#### Using Make (Recommended)
+
+1. Clone the repository:
+   ```
+   git clone https://github.com/mmclinton/gnome-center-window.git
+   cd gnome-center-window
+   ```
+
+2. Install the extension:
+   ```
+   make install
+   ```
+
+3. Restart GNOME Shell to load the extension:
+   - On X11: Press `Alt+F2`, type `r`, and press Enter.
+   - On Wayland: Log out and log back in.
+
+4. Enable the extension:
+   ```
+   make enable
+   ```
+
+5. Restart GNOME Shell again to load the extension:
+   - On X11: Press `Alt+F2`, type `r`, and press Enter.
+   - On Wayland: Log out and log back in.
+
+**Additional Makefile targets:**
+- `make uninstall` - Remove the extension
+- `make disable` - Disable the extension without removing it
+- `make dist` - Create a distribution package (zip file)
+- `make clean` - Remove build artifacts
+
+#### Manual Installation
 
 1. Clone the repository:
    ```
@@ -66,21 +109,10 @@ Once installed, the extension is enabled by default. You may need to restart GNO
 ```bash
 git clone https://github.com/mmclinton/gnome-center-window.git
 cd gnome-center-window
-mkdir -p ~/.local/share/gnome-shell/extensions/center-window@mmc/ && \
-cp -r * ~/.local/share/gnome-shell/extensions/center-window@mmc/ && \
-glib-compile-schemas ~/.local/share/gnome-shell/extensions/center-window@mmc/schemas/ && \
-gnome-extensions enable center-window@mmc
+make install && make enable
 ```
 
 After running the script, restart GNOME Shell as described above.
-
-## Dependencies
-
-- GNOME Shell (versions 45-49).
-- Standard GObject Introspection (GI) libraries: `Meta`, `Shell`, `GLib`, `Gio` (included in GNOME by default).
-- `glib-compile-schemas` tool (part of `libglib2.0-bin` on most distributions; install via `sudo apt install libglib2.0-bin` on Ubuntu/Debian, or equivalent).
-
-No additional Python, Node.js, or external packages are required.
 
 ## Usage
 
@@ -90,10 +122,21 @@ No additional Python, Node.js, or external packages are required.
 
 ## Configuration
 
-- **Preferences Window**: Open the GNOME Extensions app, find "Center Window Shortcut," and click the settings gear. Here, you can toggle:
-  - Center Horizontally (enabled by default).
-  - Center Vertically (enabled by default).
-- **Hotkey**: Change the shortcut via GNOME's Settings > Keyboard > Keyboard Shortcuts > Search for "Center the active window" (or directly edit via `dconf-editor` at `/org/gnome/shell/extensions/centerwindow/center-hotkey`).
+Open the GNOME Extensions app, find "Center Window Shortcut," and click the settings gear icon to access the preferences. You can configure the following options:
+
+### Keyboard Shortcut
+- **Default**: `Alt+Shift+C`
+- **How to Change**: Click the button showing the current shortcut in the preferences window. A dialog will appear prompting you to press your desired key combination.
+  - Press any key combination with at least one modifier key (Ctrl, Alt, Shift, or Super/Meta)
+  - Press Escape to cancel without making changes
+  - Click "Clear" to remove the shortcut entirely
+  - The shortcut is applied immediately—no restart required
+
+### Centering Behavior
+- **Center Horizontally**: Toggle to enable/disable horizontal centering (enabled by default)
+- **Center Vertically**: Toggle to enable/disable vertical centering (enabled by default)
+
+**Note**: You need at least one centering option enabled for the extension to have any effect.
 
 ## Troubleshooting
 
