@@ -10,6 +10,6 @@
     "49"
   ],
   "settings-schema": "org.gnome.shell.extensions.centerwindow",
-  "url": "https://github.com/mmclinton/gnome-center-window",
+  "url": "https://codeberg.org/mmc/gnome-center-window",
   "type": "module"
 }

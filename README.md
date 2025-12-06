@@ -45,7 +45,7 @@ No additional Python, Node.js, or external packages are required.
 
 1. Clone the repository:
    ```
-   git clone https://github.com/mmclinton/gnome-center-window.git
+   git clone https://codeberg.org/mmc/gnome-center-window.git
    cd gnome-center-window
    ```
 
@@ -77,7 +77,7 @@ No additional Python, Node.js, or external packages are required.
 
 1. Clone the repository:
    ```
-   git clone https://github.com/mmclinton/gnome-center-window.git
+   git clone https://codeberg.org/mmc/gnome-center-window.git
    cd gnome-center-window
    ```
 
@@ -107,7 +107,7 @@ No additional Python, Node.js, or external packages are required.
 ### Quick Install Script (From Cloned Repo)
 
 ```bash
-git clone https://github.com/mmclinton/gnome-center-window.git
+git clone https://codeberg.org/mmc/gnome-center-window.git
 cd gnome-center-window
 make install && make enable
 ```
@@ -144,8 +144,8 @@ Open the GNOME Extensions app, find "Center Window Shortcut," and click the sett
 - **Hotkey Not Working**: Ensure no conflicts in GNOME's Keyboard Shortcuts settings. Reassign if needed.
 - **Schema Compilation Issues**: Verify `glib-compile-schemas` is installed and run it in the correct directory.
 - **Multi-Monitor Problems**: The extension uses the window's current monitor—ensure the focus is on the correct window.
-- **Compatibility**: If using a GNOME version outside 45-49, the extension may not work. Check for updates on the GitHub repository.
-- For other issues, open a ticket on the [GitHub repository](https://github.com/mmclinton/gnome-center-window/issues).
+- **Compatibility**: If using a GNOME version outside 45-49, the extension may not work. Check for updates on the Codeberg repository.
+- For other issues, open a ticket on the [Codeberg repository](https://codeberg.org/mmc/gnome-center-window/issues).
 
 ## Development
 
@@ -162,4 +162,4 @@ Contributions are welcome! Fork the repo, make changes, and submit a pull reques
 
 This extension is licensed under the GNU General Public License Version 3 (GPLv3). See the [LICENSE](LICENSE) file for details.
 
-Copyright (c) 2025 mmclinton.
+Copyright (c) 2025 mmc.
