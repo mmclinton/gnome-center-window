@@ -37,7 +37,7 @@ Once installed, the extension is enabled by default. You may need to restart GNO
 - `make`
 - GNOME Shell (versions 45-49).
 - Standard GObject Introspection (GI) libraries: `Meta`, `Shell`, `GLib`, `Gio` (included in GNOME by default).
-- `glib-compile-schemas` tool (part of `libglib2.0-bin` on most distributions; install via `sudo apt install libglib2.0-bin` on Ubuntu/Debian, or equivalent).
+- `glib-compile-schemas` tool (part of `libglib2.0-bin` on most distributions; install via `nix-shell -p glib` on NixOS, or equivalent).
 
 No additional Python, Node.js, or external packages are required.
 

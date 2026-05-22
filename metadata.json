@@ -7,7 +7,8 @@
     "46",
     "47",
     "48",
-    "49"
+    "49",
+    "50"
   ],
   "settings-schema": "org.gnome.shell.extensions.centerwindow",
   "url": "https://codeberg.org/mmc/gnome-center-window",
