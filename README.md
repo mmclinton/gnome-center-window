@@ -18,7 +18,7 @@ A simple GNOME Shell extension that adds a configurable keyboard shortcut (defau
 - Supports multi-monitor setups by centering on the window's current monitor.
 - No resizing of the window—only repositioning.
 - Lightweight with no additional dependencies beyond standard GNOME Shell libraries.
-- Compatible with GNOME Shell versions: 45, 46, 47, 48, 49.
+- Compatible with GNOME Shell versions: 45, 46, 47, 48, 49, 50.
 
 ## Installation
 
@@ -35,7 +35,7 @@ Once installed, the extension is enabled by default. You may need to restart GNO
 #### Dependencies
 
 - `make`
-- GNOME Shell (versions 45-49).
+- GNOME Shell (versions 45-50).
 - Standard GObject Introspection (GI) libraries: `Meta`, `Shell`, `GLib`, `Gio` (included in GNOME by default).
 - `glib-compile-schemas` tool (part of `libglib2.0-bin` on most distributions; install via `nix-shell -p glib` on NixOS, or equivalent).
 
@@ -144,7 +144,7 @@ Open the GNOME Extensions app, find "Center Window Shortcut," and click the sett
 - **Hotkey Not Working**: Ensure no conflicts in GNOME's Keyboard Shortcuts settings. Reassign if needed.
 - **Schema Compilation Issues**: Verify `glib-compile-schemas` is installed and run it in the correct directory.
 - **Multi-Monitor Problems**: The extension uses the window's current monitor—ensure the focus is on the correct window.
-- **Compatibility**: If using a GNOME version outside 45-49, the extension may not work. Check for updates on the Codeberg repository.
+- **Compatibility**: If using a GNOME version outside 45-50, the extension may not work. Check for updates on the Codeberg repository.
 - For other issues, open a ticket on the [Codeberg repository](https://codeberg.org/mmc/gnome-center-window/issues).
 
 ## Development
