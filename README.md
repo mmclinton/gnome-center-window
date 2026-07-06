@@ -153,6 +153,6 @@ Contributions are welcome! Fork the repo, make changes, and submit a pull reques
 
 ## License
 
-This extension is licensed under the GNU General Public License Version 3 (GPLv3). See the [LICENSE](LICENSE) file for details.
+This extension is licensed under the GNU General Public License, version 3 or (at your option) any later version (GPL-3.0-or-later). See the [LICENSE](LICENSE) file for the full GPLv3 text.
 
 Copyright (c) 2025 mmc.
