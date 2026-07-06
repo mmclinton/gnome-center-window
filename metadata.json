@@ -4,6 +4,7 @@
   "description": "Press a configurable shortcut (default: Alt+Shift+C) to center the active window horizontally and/or vertically without resizing.",
   "shell-version": ["48", "49", "50"],
   "settings-schema": "org.gnome.shell.extensions.centerwindow",
+  "gettext-domain": "center-window@mmc",
   "url": "https://codeberg.org/mmc/gnome-center-window",
   "version-name": "1.0"
 }

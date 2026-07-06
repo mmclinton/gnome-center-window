@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<schemalist>
+<schemalist gettext-domain="center-window@mmc">
   <schema id="org.gnome.shell.extensions.centerwindow"
           path="/org/gnome/shell/extensions/centerwindow/">
     <key name="center-hotkey" type="as">
-      <default><![CDATA[['<Alt><Shift>C']]]></default>
+      <default>['&lt;Alt&gt;&lt;Shift&gt;C']</default>
       <summary>Hotkey to center the active window</summary>
       <description>
         The keybinding that will trigger the extension to move the currently

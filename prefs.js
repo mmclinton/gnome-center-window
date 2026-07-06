@@ -3,18 +3,18 @@ import Gdk from 'gi://Gdk';
 import Gio from 'gi://Gio';
 import Gtk from 'gi://Gtk';
 
-import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
+import {ExtensionPreferences, gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
 export default class CenterWindowPreferences extends ExtensionPreferences {
     fillPreferencesWindow(window) {
         const settings = this.getSettings();
 
         const page = new Adw.PreferencesPage();
-        const group = new Adw.PreferencesGroup({title: 'Centering Options'});
+        const group = new Adw.PreferencesGroup({title: _('Centering Options')});
 
         const hotkeyRow = new Adw.ActionRow({
-            title: 'Keyboard Shortcut',
-            subtitle: 'Press to set a custom hotkey',
+            title: _('Keyboard Shortcut'),
+            subtitle: _('Press to set a custom hotkey'),
         });
         const hotkeyButton = new Gtk.Button({
             label: this._getHotkeyLabel(settings),
@@ -27,14 +27,14 @@ export default class CenterWindowPreferences extends ExtensionPreferences {
         hotkeyRow.activatable_widget = hotkeyButton;
         group.add(hotkeyRow);
 
-        const horizontalRow = new Adw.ActionRow({title: 'Center Horizontally'});
+        const horizontalRow = new Adw.ActionRow({title: _('Center Horizontally')});
         const horizontalToggle = new Gtk.Switch({valign: Gtk.Align.CENTER});
         settings.bind('center-horizontal', horizontalToggle, 'active', Gio.SettingsBindFlags.DEFAULT);
         horizontalRow.add_suffix(horizontalToggle);
         horizontalRow.activatable_widget = horizontalToggle;
         group.add(horizontalRow);
 
-        const verticalRow = new Adw.ActionRow({title: 'Center Vertically'});
+        const verticalRow = new Adw.ActionRow({title: _('Center Vertically')});
         const verticalToggle = new Gtk.Switch({valign: Gtk.Align.CENTER});
         settings.bind('center-vertical', verticalToggle, 'active', Gio.SettingsBindFlags.DEFAULT);
         verticalRow.add_suffix(verticalToggle);
@@ -54,16 +54,16 @@ export default class CenterWindowPreferences extends ExtensionPreferences {
             if (ok)
                 return Gtk.accelerator_get_label(keyval, mods);
         }
-        return 'Not set';
+        return _('Not set');
     }
 
     _showHotkeyDialog(settings, parent, button) {
         const dialog = new Adw.AlertDialog({
-            heading: 'Set Keyboard Shortcut',
-            body: 'Press a key combination, or Escape to cancel',
+            heading: _('Set Keyboard Shortcut'),
+            body: _('Press a key combination, or Escape to cancel'),
         });
-        dialog.add_response('cancel', 'Cancel');
-        dialog.add_response('clear', 'Clear');
+        dialog.add_response('cancel', _('Cancel'));
+        dialog.add_response('clear', _('Clear'));
         dialog.set_response_appearance('clear', Adw.ResponseAppearance.DESTRUCTIVE);
         dialog.set_close_response('cancel');
 
@@ -91,7 +91,7 @@ export default class CenterWindowPreferences extends ExtensionPreferences {
         dialog.connect('response', (_dialog, response) => {
             if (response === 'clear') {
                 settings.set_strv('center-hotkey', []);
-                button.set_label('Not set');
+                button.set_label(_('Not set'));
             }
         });
 
