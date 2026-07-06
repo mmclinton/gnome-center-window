@@ -14,11 +14,11 @@ A simple GNOME Shell extension that adds a configurable keyboard shortcut (defau
 
 - Centers the active window horizontally and/or vertically on its monitor.
 - Configurable options to enable/disable horizontal and vertical centering independently via the extension's preferences.
-- Customizable hotkey (default: `Alt+Shift+C`) changeable through GNOME's Keyboard settings or the extension preferences.
+- Customizable hotkey (default: `Alt+Shift+C`) changeable through the extension preferences.
 - Supports multi-monitor setups by centering on the window's current monitor.
 - No resizing of the window—only repositioning.
 - Lightweight with no additional dependencies beyond standard GNOME Shell libraries.
-- Compatible with GNOME Shell versions: 45, 46, 47, 48, 49, 50.
+- Compatible with GNOME Shell versions: 48, 49, 50.
 
 ## Installation
 
@@ -28,16 +28,15 @@ A simple GNOME Shell extension that adds a configurable keyboard shortcut (defau
 2. Click the toggle switch to install the extension.
 3. If prompted, install the browser extension for your web browser to enable one-click installations.
 
-Once installed, the extension is enabled by default. You may need to restart GNOME Shell (on X11: `Alt+F2`, type `r`, Enter; on Wayland: log out and back in).
+Once installed, the extension is enabled automatically — no shell restart required.
 
 ### From Source (For Developers or Manual Installation)
 
 #### Dependencies
 
 - `make`
-- GNOME Shell (versions 45-50).
-- Standard GObject Introspection (GI) libraries: `Meta`, `Shell`, `GLib`, `Gio` (included in GNOME by default).
-- `glib-compile-schemas` tool (part of `libglib2.0-bin` on most distributions; install via `nix-shell -p glib` on NixOS, or equivalent).
+- GNOME Shell (versions 48-50), which ships the `gnome-extensions` CLI used for packing and installing.
+- On NixOS, `nix develop` provides the full toolchain (`gnome-extensions`, `glib-compile-schemas`, `xgettext`, `make`).
 
 No additional Python, Node.js, or external packages are required.
 
@@ -55,22 +54,19 @@ No additional Python, Node.js, or external packages are required.
    ```
 
 3. Restart GNOME Shell to load the extension:
-   - On X11: Press `Alt+F2`, type `r`, and press Enter.
-   - On Wayland: Log out and log back in.
+   - GNOME 50 is Wayland-only: log out and log back in.
+   - On GNOME 48/49 X11 sessions, `Alt+F2`, type `r`, Enter also works.
 
 4. Enable the extension:
    ```
    make enable
    ```
 
-5. Restart GNOME Shell again to load the extension:
-   - On X11: Press `Alt+F2`, type `r`, and press Enter.
-   - On Wayland: Log out and log back in.
-
 **Additional Makefile targets:**
 - `make uninstall` - Remove the extension
 - `make disable` - Disable the extension without removing it
-- `make dist` - Create a distribution package (zip file)
+- `make dist` - Package the extension with `gnome-extensions pack` (produces `center-window@mmc.shell-extension.zip`)
+- `make pot` - Regenerate the translation template after changing UI strings
 - `make clean` - Remove build artifacts
 
 #### Manual Installation
@@ -81,38 +77,33 @@ No additional Python, Node.js, or external packages are required.
    cd gnome-center-window
    ```
 
-2. Create the extension directory in your local GNOME extensions path (if it doesn't exist):
+2. Build the package:
    ```
-   mkdir -p ~/.local/share/gnome-shell/extensions/center-window@mmc
-   ```
-
-3. Copy the extension files into the directory:
-   ```
-   cp -r * ~/.local/share/gnome-shell/extensions/center-window@mmc/
+   make dist
    ```
 
-4. Compile the GSettings schema (required for settings and hotkey configuration):
+3. Install it (schemas are compiled automatically):
    ```
-   glib-compile-schemas ~/.local/share/gnome-shell/extensions/center-window@mmc/schemas/
+   gnome-extensions install --force center-window@mmc.shell-extension.zip
    ```
 
-5. Restart GNOME Shell to load the extension:
-   - On X11: Press `Alt+F2`, type `r`, and press Enter.
-   - On Wayland: Log out and log back in.
+4. Restart GNOME Shell to load the extension:
+   - GNOME 50 is Wayland-only: log out and log back in.
+   - On GNOME 48/49 X11 sessions, `Alt+F2`, type `r`, Enter also works.
 
-6. Enable the extension:
-   - Use the GNOME Extensions app (install if needed: `sudo apt install gnome-shell-extension-prefs` on Debian-based systems, or equivalent for your distro).
-   - Or via command line: `gnome-extensions enable center-window@mmc`
+5. Enable the extension:
+   - Via command line: `gnome-extensions enable center-window@mmc`
+   - Or use the GNOME Extensions app.
 
 ### Quick Install Script (From Cloned Repo)
 
 ```bash
 git clone https://codeberg.org/mmc/gnome-center-window.git
 cd gnome-center-window
-make install && make enable
+make install
+# restart GNOME Shell (log out and back in), then:
+make enable
 ```
-
-After running the script, restart GNOME Shell as described above.
 
 ## Usage
 
@@ -142,19 +133,21 @@ Open the GNOME Extensions app, find "Center Window Shortcut," and click the sett
 
 - **Extension Not Loading**: Check GNOME Shell logs with `journalctl /usr/bin/gnome-shell -f`. Look for errors related to `center-window@mmc`.
 - **Hotkey Not Working**: Ensure no conflicts in GNOME's Keyboard Shortcuts settings. Reassign if needed.
-- **Schema Compilation Issues**: Verify `glib-compile-schemas` is installed and run it in the correct directory.
 - **Multi-Monitor Problems**: The extension uses the window's current monitor—ensure the focus is on the correct window.
-- **Compatibility**: If using a GNOME version outside 45-50, the extension may not work. Check for updates on the Codeberg repository.
+- **Compatibility**: If using a GNOME version outside 48-50, the extension may not work. Check for updates on the Codeberg repository.
 - For other issues, open a ticket on the [Codeberg repository](https://codeberg.org/mmc/gnome-center-window/issues).
 
 ## Development
 
 - The extension is written in JavaScript using GNOME's Extension API.
+- On NixOS, enter the dev shell with `nix develop` to get the full toolchain.
+- After changing UI strings, regenerate the translation template with `make pot`.
 - Key files:
   - `extension.js`: Core logic for enabling/disabling and handling the hotkey.
   - `prefs.js`: Preferences UI for toggling centering options.
   - `schemas/org.gnome.shell.extensions.centerwindow.gschema.xml`: GSettings schema for hotkey and options.
   - `metadata.json`: Extension metadata, including supported shell versions.
+  - `po/`: Translation template and future community translations.
 
 Contributions are welcome! Fork the repo, make changes, and submit a pull request.
 
