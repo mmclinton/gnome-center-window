@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2025 mmc
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 import Adw from 'gi://Adw';
 import Gdk from 'gi://Gdk';
 import Gio from 'gi://Gio';

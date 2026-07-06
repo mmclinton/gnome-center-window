@@ -1,0 +1,6 @@
+*.shell-extension.zip
+*.zip
+schemas/gschemas.compiled
+po/*.mo
+.direnv/
+result

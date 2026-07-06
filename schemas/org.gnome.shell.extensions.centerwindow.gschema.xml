@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SPDX-FileCopyrightText: 2025 mmc
+  SPDX-License-Identifier: GPL-3.0-or-later
+-->
 <schemalist gettext-domain="center-window@mmc">
   <schema id="org.gnome.shell.extensions.centerwindow"
           path="/org/gnome/shell/extensions/centerwindow/">
