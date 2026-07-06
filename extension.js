@@ -27,7 +27,7 @@ export default class CenterWindowExtension extends Extension {
         KEY_NAME,
         this._settings,
         Meta.KeyBindingFlags.IGNORE_AUTOREPEAT,
-        Shell.ActionMode.ALL,
+        Shell.ActionMode.NORMAL,
         this._onHotkey
       );
     } catch (e) {
@@ -48,10 +48,7 @@ export default class CenterWindowExtension extends Extension {
     const win = global.display.get_focus_window();
     if (!win) return;
 
-    const monitorIndex = win.get_monitor();
-    const mon = Main.layoutManager.monitors[monitorIndex];
-    if (!mon) return;
-
+    const workArea = win.get_work_area_current_monitor();
     const rect = win.get_frame_rect();
 
     const centerHorizontal = this._settings.get_boolean('center-horizontal');
@@ -61,15 +58,15 @@ export default class CenterWindowExtension extends Extension {
     let targetY = rect.y;
 
     if (centerHorizontal) {
-      targetX = mon.x + Math.floor((mon.width - rect.width) / 2);
+      targetX = workArea.x + Math.floor((workArea.width - rect.width) / 2);
     }
 
     if (centerVertical) {
-      targetY = mon.y + Math.floor((mon.height - rect.height) / 2);
+      targetY = workArea.y + Math.floor((workArea.height - rect.height) / 2);
     }
 
     try {
-      win.move_frame(false, targetX, targetY);
+      win.move_frame(true, targetX, targetY);
     } catch (e) {
       log(`${this.metadata.uuid}: move_frame failed: ${e}`);
     }
