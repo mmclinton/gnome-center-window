@@ -2,13 +2,11 @@
 
 A simple GNOME Shell extension that adds a configurable keyboard shortcut (default: `Alt+Shift+C`) to center the active window on its current monitor. The window is repositioned horizontally, vertically, or both, without resizing it. This is particularly useful for users who need to quickly align windows for better workspace organization.
 
-## Screenshots
+## Icon
 
-<!-- Add screenshots here if available, example: -->
-<!-- ![Before Centering](screenshots/before.png) -->
-<!-- ![After Centering](screenshots/after.png) -->
+![Center Window Shortcut icon](screenshots/icon.png)
 
-(Note: Screenshots will be added in a future update.)
+This is the icon used on the extension's [extensions.gnome.org](https://extensions.gnome.org/) page.
 
 ## Features
 
