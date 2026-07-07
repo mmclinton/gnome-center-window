@@ -6,7 +6,7 @@ A simple GNOME Shell extension that adds a configurable keyboard shortcut (defau
 
 ![Center Window Shortcut icon](screenshots/icon.png)
 
-This is the icon used on the extension's [extensions.gnome.org](https://extensions.gnome.org/) page.
+This is the icon used on the extension's [extensions.gnome.org page](https://extensions.gnome.org/extension/10355/center-window-shortcut/).
 
 ## Features
 
@@ -22,7 +22,7 @@ This is the icon used on the extension's [extensions.gnome.org](https://extensio
 
 ### From GNOME Extensions Website (Recommended)
 
-1. Visit the extension's page on [extensions.gnome.org](https://extensions.gnome.org/) (search for "Center Window Shortcut" or use the direct link once available).
+1. Visit the extension's page on [extensions.gnome.org](https://extensions.gnome.org/extension/10355/center-window-shortcut/).
 2. Click the toggle switch to install the extension.
 3. If prompted, install the browser extension for your web browser to enable one-click installations.
 
