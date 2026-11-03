@@ -42,7 +42,7 @@ No additional Python, Node.js, or external packages are required.
 
 1. Clone the repository:
    ```
-   git clone https://codeberg.org/mmc/gnome-center-window.git
+   git clone https://github.com/mmclinton/gnome-center-window.git
    cd gnome-center-window
    ```
 
@@ -71,7 +71,7 @@ No additional Python, Node.js, or external packages are required.
 
 1. Clone the repository:
    ```
-   git clone https://codeberg.org/mmc/gnome-center-window.git
+   git clone https://github.com/mmclinton/gnome-center-window.git
    cd gnome-center-window
    ```
 
@@ -96,7 +96,7 @@ No additional Python, Node.js, or external packages are required.
 ### Quick Install Script (From Cloned Repo)
 
 ```bash
-git clone https://codeberg.org/mmc/gnome-center-window.git
+git clone https://github.com/mmclinton/gnome-center-window.git
 cd gnome-center-window
 make install
 # restart GNOME Shell (log out and back in), then:
@@ -132,8 +132,8 @@ Open the GNOME Extensions app, find "Center Window Shortcut," and click the sett
 - **Extension Not Loading**: Check GNOME Shell logs with `journalctl /usr/bin/gnome-shell -f`. Look for errors related to `center-window@mmc`.
 - **Hotkey Not Working**: Ensure no conflicts in GNOME's Keyboard Shortcuts settings. Reassign if needed.
 - **Multi-Monitor Problems**: The extension uses the window's current monitor—ensure the focus is on the correct window.
-- **Compatibility**: If using a GNOME version outside 48-50, the extension may not work. Check for updates on the Codeberg repository.
-- For other issues, open a ticket on the [Codeberg repository](https://codeberg.org/mmc/gnome-center-window/issues).
+- **Compatibility**: If using a GNOME version outside 48-50, the extension may not work. Check for updates on [extensions.gnome.org](https://extensions.gnome.org/extension/10355/center-window-shortcut/) or the GitHub repository.
+- For other issues, open an issue on the [GitHub repository](https://github.com/mmclinton/gnome-center-window/issues).
 
 ## Development
 
