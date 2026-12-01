@@ -16,7 +16,7 @@ This is the icon used on the extension's [extensions.gnome.org page](https://ext
 - Supports multi-monitor setups by centering on the window's current monitor.
 - No resizing of the window—only repositioning.
 - Lightweight with no additional dependencies beyond standard GNOME Shell libraries.
-- Compatible with GNOME Shell versions: 48, 49, 50.
+- Compatible with GNOME Shell versions: 48, 49, 50, 51.
 
 ## Installation
 
@@ -33,7 +33,7 @@ Once installed, the extension is enabled automatically — no shell restart requ
 #### Dependencies
 
 - `make`
-- GNOME Shell (versions 48-50), which ships the `gnome-extensions` CLI used for packing and installing.
+- GNOME Shell (versions 48-51), which ships the `gnome-extensions` CLI used for packing and installing.
 - On NixOS, `nix develop` provides the full toolchain (`gnome-extensions`, `glib-compile-schemas`, `xgettext`, `make`).
 
 No additional Python, Node.js, or external packages are required.
@@ -52,7 +52,7 @@ No additional Python, Node.js, or external packages are required.
    ```
 
 3. Restart GNOME Shell to load the extension:
-   - GNOME 50 is Wayland-only: log out and log back in.
+   - GNOME 50 and later are Wayland-only: log out and log back in.
    - On GNOME 48/49 X11 sessions, `Alt+F2`, type `r`, Enter also works.
 
 4. Enable the extension:
@@ -86,7 +86,7 @@ No additional Python, Node.js, or external packages are required.
    ```
 
 4. Restart GNOME Shell to load the extension:
-   - GNOME 50 is Wayland-only: log out and log back in.
+   - GNOME 50 and later are Wayland-only: log out and log back in.
    - On GNOME 48/49 X11 sessions, `Alt+F2`, type `r`, Enter also works.
 
 5. Enable the extension:
@@ -132,7 +132,7 @@ Open the GNOME Extensions app, find "Center Window Shortcut," and click the sett
 - **Extension Not Loading**: Check GNOME Shell logs with `journalctl /usr/bin/gnome-shell -f`. Look for errors related to `center-window@mmc`.
 - **Hotkey Not Working**: Ensure no conflicts in GNOME's Keyboard Shortcuts settings. Reassign if needed.
 - **Multi-Monitor Problems**: The extension uses the window's current monitor—ensure the focus is on the correct window.
-- **Compatibility**: If using a GNOME version outside 48-50, the extension may not work. Check for updates on [extensions.gnome.org](https://extensions.gnome.org/extension/10355/center-window-shortcut/) or the GitHub repository.
+- **Compatibility**: If using a GNOME version outside 48-51, the extension may not work. Check for updates on [extensions.gnome.org](https://extensions.gnome.org/extension/10355/center-window-shortcut/) or the GitHub repository.
 - For other issues, open an issue on the [GitHub repository](https://github.com/mmclinton/gnome-center-window/issues).
 
 ## Development
