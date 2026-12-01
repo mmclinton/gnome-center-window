@@ -6,5 +6,5 @@
   "settings-schema": "org.gnome.shell.extensions.centerwindow",
   "gettext-domain": "center-window@mmc",
   "url": "https://github.com/mmclinton/gnome-center-window",
-  "version-name": "1.0.1"
+  "version-name": "1.0.2"
 }
